@@ -5,20 +5,12 @@ set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
 project(ShowPosition VERSION 1.0.0)
 
-# Gom hết file .cpp trong thư mục src
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
-
-# Tạo thư viện mod
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
 
-# Tự động tải Geode SDK (Đéo cần biến ENV)
-include(FetchContent)
-FetchContent_Declare(
-    geode
-    GIT_REPOSITORY https://github.com/geode-sdk/geode.git
-    GIT_TAG main
-)
-FetchContent_MakeAvailable(geode)
+if (NOT DEFINED ENV{GEODE_SDK})
+    message(FATAL_ERROR "Unable to find Geode SDK! Define GEODE_SDK environment variable.")
+endif()
 
-# Setup mod
+add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 setup_geode_mod(${PROJECT_NAME})
