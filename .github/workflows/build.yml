@@ -12,4 +12,3 @@ jobs:
       - uses: geode-sdk/build-geode-mod-docker@v1
         with:
           target: ios
-          upload: true
