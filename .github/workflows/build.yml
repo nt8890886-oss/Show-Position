@@ -1,4 +1,4 @@
-name: Build Geode Mod
+name: Build Geode Mod (iOS)
 
 on:
   push:
@@ -7,8 +7,29 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
-    uses: geode-sdk/build-geode-mod/.github/workflows/build.yml@main
-    with:
-      platforms: |
-        ios
+  build-ios:
+    name: Build (iOS)
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Geode CLI
+        run: |
+          brew tap geode-sdk/geode
+          brew install geode-cli
+
+      - name: Setup Geode SDK & iOS Binaries
+        run: |
+          geode sdk install latest
+          geode sdk install-binaries -p ios
+
+      - name: Build Mod for iOS
+        run: geode build -p ios
+
+      - name: Upload .geode Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: show-position-ios
+          path: build/*.geode
