@@ -13,10 +13,8 @@ jobs:
       fail-fast: false
       matrix:
         platform: [ios]
-        # Nếu muốn build thêm các nền tảng khác, đổi dòng trên thành:
-        # platform: [windows, macos, android64, ios]
 
-    runs-on: ${{ matrix.platform == 'ios' || matrix.platform == 'macos' && 'macos-latest' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
