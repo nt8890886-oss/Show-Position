@@ -8,7 +8,12 @@ on:
 
 jobs:
   build:
-    name: Build (ios)
+    name: Build (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ios]
+
     runs-on: macos-latest
 
     steps:
@@ -20,4 +25,4 @@ jobs:
       - name: Build Geode Mod
         uses: geode-sdk/build-geode-mod@main
         with:
-          platform: ios
+          platform: ${{ matrix.platform }}
