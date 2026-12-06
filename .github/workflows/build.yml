@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    name: Build (ios)
+    name: Build (iOS)
     runs-on: macos-latest
 
     steps:
@@ -20,4 +20,5 @@ jobs:
       - name: Build Geode Mod
         uses: geode-sdk/build-geode-mod@main
         with:
-          target: ios
+          target: iOS
+          configure-args: -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_ARCHITECTURES=arm64
